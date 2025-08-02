@@ -1,0 +1,1220 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Study Destinations | AIK Study Abroad Consultant</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        /* Base Styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        body {
+            background: #f9f9f9;
+            color: #333;
+            overflow-x: hidden;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Animations */
+        @keyframes slideIn {
+            from { transform: translateY(50px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        @keyframes slideUp {
+            from { transform: translateY(50px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); }
+        }
+
+        .animate-slide-in {
+            animation: slideIn 1s ease-out forwards;
+        }
+
+        .animate-fade-in {
+            opacity: 0;
+            animation: fadeIn 1.5s ease-in forwards;
+        }
+
+        .animate-slide-up {
+            opacity: 0;
+            animation: slideUp 1s ease-out forwards;
+        }
+
+        .animate-pulse {
+            animation: pulse 2s infinite;
+        }
+
+        /* Header */
+        .header {
+            background: rgba(255, 255, 255, 0.95);
+            box-shadow: 0 2px 15px rgba(0, 0, 0, 0.1);
+            position: fixed;
+            width: 100%;
+            z-index: 1000;
+            transition: all 0.3s;
+        }
+
+        .header.scrolled {
+            padding: 10px 0;
+            background: rgba(255, 255, 255, 0.98);
+        }
+
+        .header .container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 20px;
+        }
+
+        .logo img {
+            height: 50px;
+            transition: all 0.3s;
+        }
+
+        .header.scrolled .logo img {
+            height: 40px;
+        }
+
+        .navbar ul {
+            display: flex;
+            list-style: none;
+        }
+
+        .navbar ul li a {
+            text-decoration: none;
+            color: #333;
+            padding: 10px 20px;
+            font-weight: 500;
+            transition: all 0.3s;
+            position: relative;
+        }
+
+        .navbar ul li a:after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            background: #0066cc;
+            bottom: 0;
+            left: 0;
+            transition: width 0.3s;
+        }
+
+        .navbar ul li a:hover:after,
+        .navbar ul li a.active:after {
+            width: 100%;
+        }
+
+        .navbar ul li a:hover,
+        .navbar ul li a.active {
+            color: #0066cc;
+        }
+
+        .menu-toggle {
+            display: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+
+        /* Page Header */
+        .page-header {
+            padding: 180px 0 100px;
+            background: linear-gradient(135deg, #0066cc, #00ccff);
+            color: #fff;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .page-header:before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: url('https://images.unsplash.com/photo-1485738422979-f5c462d49f74?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80') center/cover;
+            opacity: 0.15;
+            z-index: 0;
+        }
+
+        .page-header .container {
+            position: relative;
+            z-index: 1;
+        }
+
+        .page-header h1 {
+            font-size: 3.5rem;
+            margin-bottom: 20px;
+        }
+
+        .breadcrumb {
+            display: flex;
+            justify-content: center;
+            list-style: none;
+        }
+
+        .breadcrumb li {
+            margin: 0 10px;
+            position: relative;
+        }
+
+        .breadcrumb li:after {
+            content: '/';
+            position: absolute;
+            right: -15px;
+            color: rgba(255, 255, 255, 0.7);
+        }
+
+        .breadcrumb li:last-child:after {
+            display: none;
+        }
+
+        .breadcrumb a {
+            color: rgba(255, 255, 255, 0.8);
+            text-decoration: none;
+            transition: all 0.3s;
+        }
+
+        .breadcrumb a:hover {
+            color: #ffcc00;
+        }
+
+        .breadcrumb .current {
+            color: #ffcc00;
+            font-weight: 600;
+        }
+
+        /* Destinations Section */
+        .destinations-section {
+            padding: 100px 0;
+            background: #fff;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 60px;
+            position: relative;
+        }
+
+        .section-title h2 {
+            font-size: 2.8rem;
+            color: #333;
+        }
+
+        .section-title h2 span {
+            color: #0066cc;
+        }
+
+        .section-title p {
+            max-width: 700px;
+            margin: 15px auto 0;
+            color: #666;
+            line-height: 1.8;
+        }
+
+        .country-filter {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-bottom: 50px;
+        }
+
+        .filter-btn {
+            padding: 10px 25px;
+            background: #f0f7ff;
+            color: #0066cc;
+            border: none;
+            border-radius: 50px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .filter-btn.active, 
+        .filter-btn:hover {
+            background: #0066cc;
+            color: #fff;
+        }
+
+        .country-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 30px;
+        }
+
+        .country-card {
+            background: #fff;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+            overflow: hidden;
+            transition: all 0.4s;
+            border: 1px solid rgba(0, 0, 0, 0.05);
+        }
+
+        .country-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.1);
+        }
+
+        .country-banner {
+            height: 200px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .country-banner img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s;
+        }
+
+        .country-card:hover .country-banner img {
+            transform: scale(1.1);
+        }
+
+        .country-flag {
+            position: absolute;
+            bottom: -30px;
+            right: 30px;
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            border: 5px solid #fff;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .country-flag img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .country-content {
+            padding: 40px 30px 30px;
+        }
+
+        .country-content h3 {
+            font-size: 1.8rem;
+            margin-bottom: 15px;
+            color: #333;
+        }
+
+        .country-stats {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+
+        .stat-item {
+            background: #f5fbff;
+            padding: 8px 15px;
+            border-radius: 50px;
+            font-size: 0.9rem;
+            color: #0066cc;
+            display: flex;
+            align-items: center;
+        }
+
+        .stat-item i {
+            margin-right: 5px;
+            font-size: 0.8rem;
+        }
+
+        .country-content p {
+            color: #666;
+            line-height: 1.8;
+            margin-bottom: 25px;
+        }
+
+        .top-universities {
+            margin-bottom: 25px;
+        }
+
+        .top-universities h4 {
+            font-size: 1.1rem;
+            margin-bottom: 15px;
+            color: #333;
+            display: flex;
+            align-items: center;
+        }
+
+        .top-universities h4 i {
+            color: #ffcc00;
+            margin-right: 10px;
+        }
+
+        .university-list {
+            list-style: none;
+        }
+
+        .university-list li {
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+        }
+
+        .university-list i {
+            color: #0066cc;
+            margin-right: 10px;
+            font-size: 0.8rem;
+        }
+
+        .country-btn {
+            display: inline-block;
+            background: #0066cc;
+            color: #fff;
+            padding: 12px 25px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 500;
+            transition: all 0.3s;
+            border: 2px solid #0066cc;
+        }
+
+        .country-btn:hover {
+            background: transparent;
+            color: #0066cc;
+        }
+
+        /* Why Study Abroad Section */
+        .benefits-section {
+            padding: 80px 0;
+            background: #f5fbff;
+        }
+
+        .benefits-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 30px;
+        }
+
+        .benefits-content {
+            flex: 1;
+            min-width: 300px;
+        }
+
+        .benefits-content h2 {
+            font-size: 2.5rem;
+            margin-bottom: 25px;
+            color: #333;
+        }
+
+        .benefits-content h2 span {
+            color: #0066cc;
+        }
+
+        .benefits-content p {
+            color: #666;
+            line-height: 1.8;
+            margin-bottom: 30px;
+        }
+
+        .benefits-list {
+            list-style: none;
+        }
+
+        .benefits-list li {
+            margin-bottom: 20px;
+            display: flex;
+            align-items: flex-start;
+        }
+
+        .benefits-list i {
+            color: #ffcc00;
+            font-size: 1.5rem;
+            margin-right: 15px;
+            margin-top: 3px;
+        }
+
+        .benefit-item h3 {
+            font-size: 1.3rem;
+            margin-bottom: 10px;
+            color: #333;
+        }
+
+        .benefit-item p {
+            margin-bottom: 0;
+        }
+
+        .benefits-image {
+            flex: 1;
+            min-width: 300px;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.1);
+        }
+
+        .benefits-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        /* CTA Section */
+        .cta-section {
+            padding: 100px 0;
+            background: linear-gradient(135deg, #0066cc, #00ccff);
+            color: #fff;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .cta-section:before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: url('https://images.unsplash.com/photo-1485738422979-f5c462d49f74?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80') center/cover;
+            opacity: 0.1;
+            z-index: 0;
+        }
+
+        .cta-section .container {
+            position: relative;
+            z-index: 1;
+        }
+
+        .cta-section h2 {
+            font-size: 2.8rem;
+            margin-bottom: 20px;
+        }
+
+        .cta-section p {
+            font-size: 1.2rem;
+            margin-bottom: 40px;
+            max-width: 700px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .cta-btn {
+            display: inline-block;
+            background: #fff;
+            color: #0066cc;
+            padding: 18px 45px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 1.1rem;
+            transition: all 0.3s;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .cta-btn:hover {
+            background: #f5f5f5;
+            color: #0055aa;
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+        }
+
+        /* Footer */
+        .footer {
+            background: #222;
+            color: #fff;
+            padding: 80px 0 30px;
+        }
+
+        .footer-content {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            margin-bottom: 50px;
+        }
+
+        .footer-column {
+            flex: 1;
+            min-width: 250px;
+            margin-bottom: 30px;
+            padding: 0 20px;
+        }
+
+        .footer-logo img {
+            height: 50px;
+            margin-bottom: 20px;
+        }
+
+        .footer-column h3 {
+            font-size: 1.3rem;
+            margin-bottom: 25px;
+            position: relative;
+            padding-bottom: 10px;
+        }
+
+        .footer-column h3:after {
+            content: '';
+            position: absolute;
+            width: 50px;
+            height: 3px;
+            background: #ffcc00;
+            bottom: 0;
+            left: 0;
+        }
+
+        .footer-column p {
+            color: #bbb;
+            line-height: 1.8;
+            margin-bottom: 20px;
+        }
+
+        .footer-links {
+            list-style: none;
+        }
+
+        .footer-links li {
+            margin-bottom: 15px;
+        }
+
+        .footer-links a {
+            color: #bbb;
+            text-decoration: none;
+            transition: all 0.3s;
+            display: block;
+        }
+
+        .footer-links a:hover {
+            color: #ffcc00;
+            transform: translateX(5px);
+        }
+
+        .contact-info {
+            list-style: none;
+        }
+
+        .contact-info li {
+            margin-bottom: 15px;
+            display: flex;
+            align-items: flex-start;
+            color: #bbb;
+        }
+
+        .contact-info i {
+            margin-right: 15px;
+            color: #ffcc00;
+            font-size: 1.1rem;
+            margin-top: 3px;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .social-links a {
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            color: #fff;
+            font-size: 1.2rem;
+            transition: all 0.3s;
+        }
+
+        .social-links a:hover {
+            background: #ffcc00;
+            color: #333;
+            transform: translateY(-3px);
+        }
+
+        .copyright {
+            text-align: center;
+            padding-top: 30px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            color: #999;
+            font-size: 0.9rem;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 992px) {
+            .page-header h1 {
+                font-size: 2.8rem;
+            }
+            
+            .section-title h2 {
+                font-size: 2.2rem;
+            }
+            
+            .benefits-container {
+                flex-direction: column;
+            }
+            
+            .benefits-image {
+                order: -1;
+                max-height: 400px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .navbar {
+                position: fixed;
+                top: 80px;
+                left: 0;
+                width: 100%;
+                background: #fff;
+                box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+                padding: 20px 0;
+                clip-path: circle(0px at 90% -10%);
+                transition: all 0.8s ease-out;
+            }
+            
+            .navbar.active {
+                clip-path: circle(1000px at 90% -10%);
+            }
+            
+            .navbar ul {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .navbar ul li {
+                margin-bottom: 15px;
+            }
+            
+            .menu-toggle {
+                display: block;
+                z-index: 1001;
+            }
+            
+            .page-header {
+                padding: 150px 0 80px;
+            }
+            
+            .page-header h1 {
+                font-size: 2.2rem;
+            }
+            
+            .country-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .cta-section h2 {
+                font-size: 2.2rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .page-header h1 {
+                font-size: 2rem;
+            }
+            
+            .section-title h2 {
+                font-size: 1.8rem;
+            }
+            
+            .cta-section h2 {
+                font-size: 2rem;
+            }
+            
+            .country-filter {
+                flex-direction: column;
+                align-items: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header/Navbar -->
+    <header class="header">
+        <div class="container">
+            <div class="logo">
+                <img src="https://via.placeholder.com/150x50?text=AIK+Consultant" alt="AIK Logo">
+            </div>
+            <nav class="navbar">
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="services.html">Services</a></li>
+                    <li><a href="destination.html" class="active">Destinations</a></li>
+                    <li><a href="testimonials.html">Success Stories</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                </ul>
+            </nav>
+            <div class="menu-toggle">
+                <i class="fas fa-bars"></i>
+            </div>
+        </div>
+    </header>
+
+    <!-- Page Header -->
+    <section class="page-header">
+        <div class="container">
+            <h1 class="animate-slide-in">Study Destinations</h1>
+            <ul class="breadcrumb">
+                <li><a href="index.html">Home</a></li>
+                <li class="current">Destinations</li>
+            </ul>
+        </div>
+    </section>
+
+    <!-- Destinations Section -->
+    <section class="destinations-section">
+        <div class="container">
+            <div class="section-title animate-fade-in">
+                <h2>Top <span>Study Abroad</span> Countries</h2>
+                <p>We help students get admission to top universities in these popular study destinations</p>
+            </div>
+            
+            <div class="country-filter animate-fade-in">
+                <button class="filter-btn active" data-filter="all">All Countries</button>
+                <button class="filter-btn" data-filter="america">America</button>
+                <button class="filter-btn" data-filter="europe">Europe</button>
+                <button class="filter-btn" data-filter="asia">Asia Pacific</button>
+                <button class="filter-btn" data-filter="commonwealth">Commonwealth</button>
+            </div>
+            
+            <div class="country-grid">
+                <!-- USA -->
+                <div class="country-card animate-slide-up" style="animation-delay: 0.2s" data-country="america">
+                    <div class="country-banner">
+                        <img src="https://images.unsplash.com/photo-1485738422979-f5c462d49f74?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80" alt="USA">
+                        <div class="country-flag">
+                            <img src="https://upload.wikimedia.org/wikipedia/en/thumb/a/a4/Flag_of_the_United_States.svg/125px-Flag_of_the_United_States.svg.png" alt="USA Flag">
+                        </div>
+                    </div>
+                    <div class="country-content">
+                        <h3>United States</h3>
+                        <div class="country-stats">
+                            <div class="stat-item">
+                                <i class="fas fa-university"></i> 5,300+ Universities
+                            </div>
+                            <div class="stat-item">
+                                <i class="fas fa-users"></i> 1.1M+ Students
+                            </div>
+                            <div class="stat-item">
+                                <i class="fas fa-graduation-cap"></i> 12-36 Months OPT
+                            </div>
+                        </div>
+                        <p>The US remains the top destination for international students with world-renowned Ivy League institutions and cutting-edge research facilities.</p>
+                        
+                        <div class="top-universities">
+                            <h4><i class="fas fa-trophy"></i> Top Universities</h4>
+                            <ul class="university-list">
+                                <li><i class="fas fa-check"></i> Harvard University</li>
+                                <li><i class="fas fa-check"></i> Stanford University</li>
+                                <li><i class="fas fa-check"></i> MIT</li>
+                            </ul>
+                        </div>
+                        
+                        <a href="#" class="country-btn">Explore USA Options</a>
+                    </div>
+                </div>
+                
+                <!-- UK -->
+                <div class="country-card animate-slide-up" style="animation-delay: 0.4s" data-country="europe">
+                    <div class="country-banner">
+                        <img src="https://images.unsplash.com/photo-1486299267070-83823f5448dd?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80" alt="UK">
+                        <div class="country-flag">
+                            <img src="https://upload.wikimedia.org/wikipedia/en/thumb/a/ae/Flag_of_the_United_Kingdom.svg/125px-Flag_of_the_United_Kingdom.svg.png" alt="UK Flag">
+                        </div>
+                    </div>
+                    <div class="country-content">
+                        <h3>United Kingdom</h3>
+                        <div class="country-stats">
+                            <div class="stat-item">
+                                <i class="fas fa-university"></i> 160+ Universities
+                            </div>
+                            <div class="stat-item">
+                                <i class="fas fa-users"></i> 600K+ Students
+                            </div>
+                            <div class="stat-item">
+                                <i class="fas fa-graduation-cap"></i> 2-3 Years PSW
+                            </div>
+                        </div>
+                        <p>The UK offers world-class education with shorter degree durations and rich cultural experiences in historic university cities.</p>
+                        
+                        <div class="top-universities">
+                            <h4><i class="fas fa-trophy"></i> Top Universities</h4>
+                            <ul class="university-list">
+                                <li><i class="fas fa-check"></i> University of Oxford</li>
+                                <li><i class="fas fa-check"></i> University of Cambridge</li>
+                                <li><i class="fas fa-check"></i> Imperial College London</li>
+                            </ul>
+                        </div>
+                        
+                        <a href="#" class="country-btn">Explore UK Options</a>
+                    </div>
+                </div>
+                
+                <!-- Canada -->
+                <div class="country-card animate-slide-up" style="animation-delay: 0.6s" data-country="america">
+                    <div class="country-banner">
+                        <img src="https://images.unsplash.com/photo-1526778548025-fa2f459cd5c1?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80" alt="Canada">
+                        <div class="country-flag">
+                            <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/d/d9/Flag_of_Canada_%28Pantone%29.svg/125px-Flag_of_Canada_%28Pantone%29.svg.png" alt="Canada Flag">
+                        </div>
+                    </div>
+                    <div class="country-content">
+                        <h3>Canada</h3>
+                        <div class="country-stats">
+                            <div class="stat-item">
+                                <i class="fas fa-university"></i> 100+ Universities
+                            </div>
+                            <div class="stat-item">
+                                <i class="fas fa-users"></i> 650K+ Students
+                            </div>
+                            <div class="stat-item">
+                                <i class="fas fa-graduation-cap"></i> 3 Years PGWP
+                            </div>
+                        </div>
+                        <p>Canada offers high-quality education, affordable tuition fees, and excellent post-study work opportunities leading to permanent residency.</p>
+                        
+                        <div class="top-universities">
+                            <h4><i class="fas fa-trophy"></i> Top Universities</h4>
+                            <ul class="university-list">
+                                <li><i class="fas fa-check"></i> University of Toronto</li>
+                                <li><i class="fas fa-check"></i> University of British Columbia</li>
+                                <li><i class="fas fa-check"></i> McGill University</li>
+                            </ul>
+                        </div>
+                        
+                        <a href="#" class="country-btn">Explore Canada Options</a>
+                    </div>
+                </div>
+                
+                <!-- Australia -->
+                <div class="country-card animate-slide-up" style="animation-delay: 0.2s" data-country="asia">
+                    <div class="country-banner">
+                        <img src="https://images.unsplash.com/photo-1506973035872-a4ec16b8e43d?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80" alt="Australia">
+                        <div class="country-flag">
+                            <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/8/88/Flag_of_Australia_%28converted%29.svg/125px-Flag_of_Australia_%28converted%29.svg.png" alt="Australia Flag">
+                        </div>
+                    </div>
+                    <div class="country-content">
+                        <h3>Australia</h3>
+                        <div class="country-stats">
+                            <div class="stat-item">
+                                <i class="fas fa-university"></i> 43 Universities
+                            </div>
+                            <div class="stat-item">
+                                <i class="fas fa-users"></i> 700K+ Students
+                            </div>
+                            <div class="stat-item">
+                                <i class="fas fa-graduation-cap"></i> 2-6 Years PSW
+                            </div>
+                        </div>
+                        <p>Australia combines world-class education with a high quality of life, offering diverse courses and excellent research opportunities.</p>
+                        
+                        <div class="top-universities">
+                            <h4><i class="fas fa-trophy"></i> Top Universities</h4>
+                            <ul class="university-list">
+                                <li><i class="fas fa-check"></i> University of Melbourne</li>
+                                <li><i class="fas fa-check"></i> Australian National University</li>
+                                <li><i class="fas fa-check"></i> University of Sydney</li>
+                            </ul>
+                        </div>
+                        
+                        <a href="#" class="country-btn">Explore Australia Options</a>
+                    </div>
+                </div>
+                
+                <!-- Germany -->
+                <div class="country-card animate-slide-up" style="animation-delay: 0.4s" data-country="europe">
+                    <div class="country-banner">
+                        <img src="https://images.unsplash.com/photo-1467269204594-9661b134dd2b?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80" alt="Germany">
+                        <div class="country-flag">
+                            <img src="https://upload.wikimedia.org/wikipedia/en/thumb/b/ba/Flag_of_Germany.svg/125px-Flag_of_Germany.svg.png" alt="Germany Flag">
+                        </div>
+                    </div>
+                    <div class="country-content">
+                        <h3>Germany</h3>
+                        <div class="country-stats">
+                            <div class="stat-item">
+                                <i class="fas fa-university"></i> 400+ Universities
+                            </div>
+                            <div class="stat-item">
+                                <i class="fas fa-users"></i> 350K+ Students
+                            </div>
+                            <div class="stat-item">
+                                <i class="fas fa-euro-sign"></i> Low/No Tuition Fees
+                            </div>
+                        </div>
+                        <p>Germany offers tuition-free education at public universities with strong emphasis on engineering and technical education.</p>
+                        
+                        <div class="top-universities">
+                            <h4><i class="fas fa-trophy"></i> Top Universities</h4>
+                            <ul class="university-list">
+                                <li><i class="fas fa-check"></i> Technical University of Munich</li>
+                                <li><i class="fas fa-check"></i> Ludwig Maximilian University</li>
+                                <li><i class="fas fa-check"></i> Heidelberg University</li>
+                            </ul>
+                        </div>
+                        
+                        <a href="#" class="country-btn">Explore Germany Options</a>
+                    </div>
+                </div>
+                
+                <!-- New Zealand -->
+                <div class="country-card animate-slide-up" style="animation-delay: 0.6s" data-country="asia">
+                    <div class="country-banner">
+                        <img src="https://images.unsplash.com/photo-1507699622108-4be3abd695ad?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80" alt="New Zealand">
+                        <div class="country-flag">
+                            <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/3/3e/Flag_of_New_Zealand.svg/125px-Flag_of_New_Zealand.svg.png" alt="New Zealand Flag">
+                        </div>
+                    </div>
+                    <div class="country-content">
+                        <h3>New Zealand</h3>
+                        <div class="country-stats">
+                            <div class="stat-item">
+                                <i class="fas fa-university"></i> 8 Universities
+                            </div>
+                            <div class="stat-item">
+                                <i class="fas fa-users"></i> 50K+ Students
+                            </div>
+                            <div class="stat-item">
+                                <i class="fas fa-graduation-cap"></i> 3 Years PSW
+                            </div>
+                        </div>
+                        <p>New Zealand offers British-style education in a safe, peaceful environment with excellent post-study work rights.</p>
+                        
+                        <div class="top-universities">
+                            <h4><i class="fas fa-trophy"></i> Top Universities</h4>
+                            <ul class="university-list">
+                                <li><i class="fas fa-check"></i> University of Auckland</li>
+                                <li><i class="fas fa-check"></i> University of Otago</li>
+                                <li><i class="fas fa-check"></i> Victoria University of Wellington</li>
+                            </ul>
+                        </div>
+                        
+                        <a href="#" class="country-btn">Explore NZ Options</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Why Study Abroad Section -->
+    <section class="benefits-section">
+        <div class="container">
+            <div class="benefits-container">
+                <div class="benefits-content animate-fade-in">
+                    <h2>Why Study <span>Abroad?</span></h2>
+                    <p>Studying abroad transforms students into global citizens with unique experiences that shape their personal and professional lives.</p>
+                    
+                    <ul class="benefits-list">
+                        <li>
+                            <i class="fas fa-globe-americas"></i>
+                            <div class="benefit-item">
+                                <h3>Global Career Opportunities</h3>
+                                <p>International degrees open doors to global job markets with higher earning potential.</p>
+                            </div>
+                        </li>
+                        <li>
+                            <i class="fas fa-graduation-cap"></i>
+                            <div class="benefit-item">
+                                <h3>World-Class Education</h3>
+                                <p>Access cutting-edge research facilities and renowned faculty at top-ranked universities.</p>
+                            </div>
+                        </li>
+                        <li>
+                            <i class="fas fa-user-friends"></i>
+                            <div class="benefit-item">
+                                <h3>Cultural Exposure</h3>
+                                <p>Develop intercultural competence by living and studying with diverse communities.</p>
+                            </div>
+                        </li>
+                        <li>
+                            <i class="fas fa-home"></i>
+                            <div class="benefit-item">
+                                <h3>Migration Pathways</h3>
+                                <p>Many countries offer post-study work visas leading to permanent residency options.</p>
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+                
+                <div class="benefits-image animate-slide-up">
+                    <img src="https://images.unsplash.com/photo-1546410531-bb4caa6b424d?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80" alt="Students studying abroad">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="cta-section animate-fade-in">
+        <div class="container">
+            <h2>Not Sure Which Country Is Right For You?</h2>
+            <p>Our expert counselors will assess your profile and recommend the best study destinations based on your academic background, budget, and career goals.</p>
+            <a href="contact.html" class="cta-btn animate-pulse">Get Free Country Recommendation</a>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-column">
+                    <div class="footer-logo">
+                        <img src="https://via.placeholder.com/150x50?text=AIK+Consultant" alt="AIK Logo">
+                    </div>
+                    <p>Helping students achieve their dreams of studying abroad since 2010 with personalized guidance and expert support.</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                        <a href="#"><i class="fab fa-whatsapp"></i></a>
+                    </div>
+                </div>
+                <div class="footer-column">
+                    <h3>Quick Links</h3>
+                    <ul class="footer-links">
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="services.html">Services</a></li>
+                        <li><a href="destinations.html">Destinations</a></li>
+                        <li><a href="testimonials.html">Success Stories</a></li>
+                        <li><a href="contact.html">Contact</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>Popular Countries</h3>
+                    <ul class="footer-links">
+                        <li><a href="#">Study in USA</a></li>
+                        <li><a href="#">Study in UK</a></li>
+                        <li><a href="#">Study in Canada</a></li>
+                        <li><a href="#">Study in Australia</a></li>
+                        <li><a href="#">Study in Germany</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>Contact Us</h3>
+                    <ul class="contact-info">
+                        <li>
+                            <i class="fas fa-map-marker-alt"></i>
+                            <span>123 Education Street, Mumbai, India</span>
+                        </li>
+                        <li>
+                            <i class="fas fa-phone-alt"></i>
+                            <span>+91 98765 43210</span>
+                        </li>
+                        <li>
+                            <i class="fas fa-envelope"></i>
+                            <span>info@aikconsultant.com</span>
+                        </li>
+                        <li>
+                            <i class="fas fa-clock"></i>
+                            <span>Mon-Sat: 10AM - 7PM</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+            <div class="copyright">
+                <p>&copy; 2024 AIK Study Abroad Consultant. All Rights Reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Mobile Menu Toggle
+        document.querySelector('.menu-toggle').addEventListener('click', function() {
+            document.querySelector('.navbar').classList.toggle('active');
+            this.querySelector('i').classList.toggle('fa-times');
+        });
+
+        // Header Scroll Effect
+        window.addEventListener('scroll', function() {
+            const header = document.querySelector('.header');
+            if (window.scrollY > 50) {
+                header.classList.add('scrolled');
+            } else {
+                header.classList.remove('scrolled');
+            }
+        });
+
+        // Country Filter
+        const filterButtons = document.querySelectorAll('.filter-btn');
+        const countryCards = document.querySelectorAll('.country-card');
+
+        filterButtons.forEach(button => {
+            button.addEventListener('click', () => {
+                // Remove active class from all buttons
+                filterButtons.forEach(btn => btn.classList.remove('active'));
+                // Add active class to clicked button
+                button.classList.add('active');
+                
+                const filterValue = button.getAttribute('data-filter');
+                
+                countryCards.forEach(card => {
+                    if (filterValue === 'all' || card.getAttribute('data-country') === filterValue) {
+                        card.style.display = 'block';
+                    } else {
+                        card.style.display = 'none';
+                    }
+                });
+            });
+        });
+
+        // Smooth Scrolling for Anchor Links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                
+                if(this.getAttribute('href') === '#') return;
+                
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    window.scrollTo({
+                        top: target.offsetTop - 80,
+                        behavior: 'smooth'
+                    });
+                    
+                    // Close mobile menu if open
+                    if (document.querySelector('.navbar').classList.contains('active')) {
+                        document.querySelector('.navbar').classList.remove('active');
+                        document.querySelector('.menu-toggle i').classList.remove('fa-times');
+                    }
+                }
+            });
+        });
+
+        // Animation on Scroll
+        function animateOnScroll() {
+            const elements = document.querySelectorAll('.animate-fade-in, .animate-slide-up');
+            elements.forEach(element => {
+                const elementPosition = element.getBoundingClientRect().top;
+                const windowHeight = window.innerHeight;
+                if (elementPosition < windowHeight - 100) {
+                    element.style.opacity = '1';
+                    element.style.transform = 'translateY(0)';
+                }
+            });
+        }
+
+        // Initialize animations on load
+        window.addEventListener('load', animateOnScroll);
+        window.addEventListener('scroll', animateOnScroll);
+    </script>
+</body>
+</html>
